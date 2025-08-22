@@ -1,0 +1,37 @@
+  server:
+    port: 7777
+  spring:
+    application:
+      name: 192.16.1.101
+    swagger2:
+      enabled: true
+    mvc:
+      pathmatch:
+        #在springboot2.6.X结合swagger2.9.X会提示documentationPluginsBootstrapper空指针异常，
+        #原因是在springboot2.6.X中将SpringMVC默认路径匹配策略从AntPathMatcher更改为PathPatternParser，
+        # 导致出错，解决办法是matching-strategy切换回之前ant_path_matcher
+        matching-strategy: ant_path_matcher
+    # ========================redis集群=====================
+    redis:
+      password: 111111
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+        cluster:
+          refresh:
+            #支持集群拓扑动态感应刷新,自适应拓扑刷新是否使用所有可用的更新，默认false关闭
+            adaptive: true
+            #定时刷新
+            period: 2000
+      cluster:
+        nodes: 192.16.1.101:6381,192.16.1.101:6382,192.16.1.101:6383,192.16.1.101:6384,192.16.1.101:6385,192.16.1.101:6386
+        # 获取失败 最大重定向次数
+        max-redirects: 3
+
+  # ========================logging=====================
+  logging:
+    level:
+      root: info
